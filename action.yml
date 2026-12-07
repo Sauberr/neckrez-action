@@ -1,5 +1,5 @@
 name: Neckrez server
-description: Create a VPS, GPU or bare metal server on Neckrez for a CI job and delete it when the job ends. Billed by the hour, paid in crypto.
+description: A Neckrez server for one CI job, deleted when the job ends. VPS, GPU or bare metal, paid in crypto.
 author: Neckrez
 branding:
   icon: server
