@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test test/
+      - run: node --test test/*.test.js
 
   # Runs the action itself with a bad key: it must fail cleanly with a 401, create nothing,
   # and the post step must have nothing to delete. Proves action.yml and the entry points load.
