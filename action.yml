@@ -1,0 +1,89 @@
+name: Neckrez server
+description: Create a VPS, GPU or bare metal server on Neckrez for a CI job and delete it when the job ends. Billed by the hour, paid in crypto.
+author: Neckrez
+branding:
+  icon: server
+  color: green
+
+inputs:
+  api-key:
+    description: Neckrez API key (store it as a secret). Needs the deploy and destroy permissions.
+    required: true
+  action:
+    description: "create (default): create a server and delete it after the job. delete: delete the server in server-id."
+    default: create
+  name:
+    description: Server name. Default ci-<repository>-<run id>.
+    default: ""
+  plan:
+    description: Plan id from https://neckrez.tech/api/meta or `neckrez plans`.
+    default: quark
+  location:
+    description: Location code, for example AMS, FRA, NYC.
+    default: AMS
+  provider:
+    description: vultr, digitalocean, linode, hetzner or ncloud.
+    default: vultr
+  os:
+    description: OS id, for example ubuntu or debian.
+    default: ubuntu
+  os-version:
+    description: OS version; a loose match is fine ("24.04").
+    default: "24.04"
+  app:
+    description: Optional marketplace app id, for example docker.
+    default: ""
+  ssh-public-key:
+    description: SSH public key to log in with. Without it a random root password is set and returned in the password output (masked in logs).
+    default: ""
+  root-password:
+    description: Root password instead of a generated one (12 to 72 characters, no spaces).
+    default: ""
+  cloud-init:
+    description: cloud-init user data as text. It replaces the default first-boot script, so put SSH keys inside it.
+    default: ""
+  cloud-init-file:
+    description: Path to a cloud-init file in the workspace (instead of cloud-init).
+    default: ""
+  wait:
+    description: Wait until the server is running.
+    default: "true"
+  wait-for-ssh:
+    description: Also wait until the SSH port accepts connections.
+    default: "true"
+  ssh-port:
+    description: Port to wait for.
+    default: "22"
+  timeout-minutes:
+    description: Give up waiting after this many minutes.
+    default: "15"
+  delete-on-finish:
+    description: Delete the server when the job ends, even if it failed or was cancelled.
+    default: "true"
+  server-id:
+    description: Server to delete with action delete.
+    default: ""
+  api-url:
+    description: API base URL.
+    default: https://neckrez.tech
+
+outputs:
+  id:
+    description: Server id
+  name:
+    description: Server name
+  ip:
+    description: Public IPv4
+  ipv6:
+    description: Public IPv6, if any
+  login:
+    description: Login user (root, or Administrator on Windows)
+  password:
+    description: Root password when the action set one (masked in logs)
+  status:
+    description: Server status when the step finished
+
+runs:
+  using: node24
+  main: main.js
+  post: post.js

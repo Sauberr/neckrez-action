@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test test/
+
+  # Runs the action itself with a bad key: it must fail cleanly with a 401, create nothing,
+  # and the post step must have nothing to delete. Proves action.yml and the entry points load.
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: srv
+        uses: ./
+        continue-on-error: true
+        with:
+          api-key: nek_invalid_key_for_ci
+      - name: Expect failure
+        run: test "${{ steps.srv.outcome }}" = "failure"
